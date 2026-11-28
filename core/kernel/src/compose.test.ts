@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { compose } from "./compose.js";
+import { compose, inspectEvidence } from "./compose.js";
 import { EVIDENCE_LIMITS } from "./evidence.js";
 import { KernelError } from "./errors.js";
 import { type Stage, type Verdict } from "./types.js";
@@ -70,6 +70,53 @@ test("missing continuations cannot skip stages or be repaired by unrelated evide
   expect(empty!.claims).toHaveLength(1);
 });
 
+test("inspection returns indexed branches, gaps, and every unconnected claim together", () => {
+  const stages = [
+    { claims: [claim([a], [b]), claim([a], [c], "failed")] },
+    { claims: [claim([b], [d]), claim([b], [d], "unknown")] },
+    { claims: [claim([c], [d]), claim([d], [a])] },
+  ];
+  const inspection = inspectEvidence(stages);
+  const traces = compose(stages);
+  expect(inspection.stages).toEqual(stages);
+  expect(inspection.traces).toEqual([
+    {
+      claimIndices: [0, 0, 1],
+      verdict: "passed",
+      missingStage: null,
+      firstIssueStage: null,
+    },
+    {
+      claimIndices: [0, 1, 1],
+      verdict: "unknown",
+      missingStage: null,
+      firstIssueStage: 2,
+    },
+    {
+      claimIndices: [1],
+      verdict: "failed",
+      missingStage: 2,
+      firstIssueStage: 1,
+    },
+  ]);
+  expect(inspection.unconnected).toEqual([{ stage: 3, claimIndex: 0 }]);
+  expect(
+    inspection.traces.map(({ claimIndices }) =>
+      claimIndices.map(
+        (claimIndex, stage) => inspection.stages[stage]!.claims[claimIndex],
+      ),
+    ),
+  ).toEqual(traces.map(({ claims }) => [...claims]));
+
+  stages[0]!.claims[0] = claim([a], [b], "failed");
+  expect(inspection.stages[0]!.claims[0]!.verdict).toBe("passed");
+  expect(Object.isFrozen(inspection)).toBe(true);
+  expect(Object.isFrozen(inspection.stages[0]!.claims[0]!.witness)).toBe(true);
+  expect(Object.isFrozen(inspection.traces[0]!.claimIndices)).toBe(true);
+  expect(Object.isFrozen(inspection.unconnected)).toBe(true);
+  expect(Object.isFrozen(inspection.unconnected[0])).toBe(true);
+});
+
 test("stale containing artifacts cannot join even when an observation identity matches", () => {
   const stale = { ...b, artifact: a.artifact };
   expect(
@@ -114,6 +161,9 @@ test("disconnected malformed claims and malformed stages reject", () => {
     [{ claims: [claim([a], [b])] }, { claims: [forged] }],
   ]) {
     expect(() => compose(stages as unknown as Stage[])).toThrow(KernelError);
+    expect(() => inspectEvidence(stages as unknown as Stage[])).toThrow(
+      KernelError,
+    );
   }
 });
 
@@ -138,15 +188,23 @@ test("stage, claim and branch budgets refuse excessive expansion", () => {
     claims: [self],
   }));
   expect(compose(line)[0]!.claims).toHaveLength(EVIDENCE_LIMITS.stages);
+  expect(inspectEvidence(line).traces[0]!.claimIndices).toHaveLength(
+    EVIDENCE_LIMITS.stages,
+  );
   expect(() => compose([...line, line[0]!])).toThrow("Too many stages");
+  expect(() => inspectEvidence([...line, line[0]!])).toThrow("Too many stages");
   expect(() =>
     compose([{ claims: Array(EVIDENCE_LIMITS.claims + 1).fill(self) }]),
+  ).toThrow("Too many claims");
+  expect(() =>
+    inspectEvidence([{ claims: Array(EVIDENCE_LIMITS.claims + 1).fill(self) }]),
   ).toThrow("Too many claims");
   const branching = [
     { claims: Array(16).fill(self) },
     { claims: Array(17).fill(self) },
   ];
   expect(() => compose(branching)).toThrow("expansion");
+  expect(() => inspectEvidence(branching)).toThrow("expansion");
 });
 
 test("expanded bytes are bounded even when stage inputs fit the input budget", () => {

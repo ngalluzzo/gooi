@@ -2,14 +2,12 @@
   "name": "@gooi/exchange",
   "version": "0.1.0",
   "description": "Execute artifact operations and admit their evidence",
+  "type": "module",
   "files": [
     "dist",
     "src/**/*.ts",
-    "!src/**/*.test.ts",
-    "README.md",
-    "EFFECTS.md"
+    "!src/**/*.test.ts"
   ],
-  "type": "module",
   "exports": {
     ".": {
       "bun": "./src/invoke.ts",
@@ -21,13 +19,16 @@
     }
   },
   "scripts": {
-    "build": "bun -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true });\" && tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.test.json",
-    "test": "bun test ./src",
+    "test": "bun test",
     "prepack": "bun run build"
   },
   "dependencies": {
     "@gooi/kernel": "workspace:*",
     "ajv": "^8"
+  },
+  "devDependencies": {
+    "@cedar-policy/cedar-wasm": "4.15.0"
   }
 }

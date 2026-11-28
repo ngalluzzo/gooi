@@ -1,6 +1,11 @@
-import { artifact, artifactId, observe, readOperation } from "@gooi/kernel/evidence";
-import { snapshot } from "@gooi/kernel/value";
+import {
+  artifact,
+  artifactId,
+  observe,
+  readOperation,
+} from "@gooi/kernel/evidence";
 import type { Artifact, Contract, Operation, Value } from "@gooi/kernel/types";
+import { ownInputSchema } from "./schema.js";
 import type { Implementation } from "./types.js";
 
 export interface EdgeOptions {
@@ -28,11 +33,11 @@ export function edge(
   apply: (input: Artifact) => unknown | Promise<unknown>,
 ): Implementation {
   const operation = readOperation(options.operation);
+  const schema = options.inputSchema;
+  const inputSchema = schema === undefined ? undefined : ownInputSchema(schema);
   return Object.freeze({
     operation,
-    ...(options.inputSchema === undefined
-      ? {}
-      : { inputSchema: snapshot(options.inputSchema) }),
+    ...(inputSchema === undefined ? {} : { inputSchema }),
     async run(input: Artifact) {
       const output = artifact(operation.output, await apply(input));
       return {

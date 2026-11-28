@@ -139,6 +139,43 @@ test("signature mutation cannot authorize a different output contract mid-flight
   await expect(invocation).rejects.toMatchObject({ code: "contract-mismatch" });
 });
 
+for (const compileFirst of [false, true]) {
+  test(`invocation validates a custom schema mutated ${compileFirst ? "after" : "before"} compilation`, async () => {
+    // A frozen root does not make its caller-owned children immutable.
+    const schema = Object.freeze({
+      $id: `urn:test:invoke-schema-mutation-${compileFirst}`,
+      type: "object",
+      properties: { title: { type: "string" } },
+      required: ["title"],
+    });
+    let runs = 0;
+    const implementation = {
+      operation,
+      inputSchema: schema,
+      async run(input: Artifact) {
+        runs++;
+        return result(input);
+      },
+    };
+    if (compileFirst) await invoke(implementation, source);
+
+    schema.properties.title.type = "integer";
+    await expect(invoke(implementation, source)).rejects.toThrow(
+      "title must be integer",
+    );
+    expect(runs).toBe(Number(compileFirst));
+    await invoke(implementation, artifact(document, { title: 1 }));
+    expect(runs).toBe(Number(compileFirst) + 1);
+
+    schema.properties.title.type = "string";
+    await expect(
+      invoke(implementation, artifact(document, { title: 1 })),
+    ).rejects.toThrow("title must be string");
+    await invoke(implementation, source);
+    expect(runs).toBe(Number(compileFirst) + 2);
+  });
+}
+
 test("returned evidence is detached and deeply frozen", async () => {
   const original = result(source);
   const raw = {

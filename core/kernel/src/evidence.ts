@@ -21,6 +21,11 @@ import type {
   Value,
 } from "./types.js";
 
+/** Admit and own a versioned contract independently of any artifact. */
+export function readContract(value: unknown): Contract {
+  return contract(snapshot(value));
+}
+
 export function readArtifact(value: unknown): Artifact {
   const v = fields(snapshot(value), ["contract", "value"]);
   contract(v.contract!);

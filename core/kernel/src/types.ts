@@ -58,3 +58,20 @@ export interface Trace {
   readonly firstIssueStage: number | null;
   readonly missingStage: number | null;
 }
+
+export interface IndexedTrace extends Omit<Trace, "claims"> {
+  /** Entry i is the zero-based claim index in stage i. */
+  readonly claimIndices: readonly number[];
+}
+
+export interface EvidenceInspection {
+  /** All admitted claims, including those absent from every trace. */
+  readonly stages: readonly Stage[];
+  /** Traces start at stage 1; missingStage records the first gap without skipping stages. */
+  readonly traces: readonly IndexedTrace[];
+  /** Claims absent from every trace. Stage numbers are one-based, claim indices zero-based. */
+  readonly unconnected: readonly {
+    readonly stage: number;
+    readonly claimIndex: number;
+  }[];
+}

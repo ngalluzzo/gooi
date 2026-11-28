@@ -1,0 +1,395 @@
+{
+  "artifacts": [
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:native",
+        "version": 1
+      },
+      "value": {
+        "operation": {
+          "input": {
+            "id": "urn:example:request",
+            "version": 1
+          },
+          "output": {
+            "id": "urn:example:normalized-request",
+            "version": 1
+          }
+        },
+        "build": "sha256:732fd41446605c63997061af4baef162807b79671f9eef03c541e0205da4342a",
+        "entry": "normalize"
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:native",
+        "version": 1
+      },
+      "value": {
+        "operation": {
+          "input": {
+            "id": "urn:example:acknowledgement-input",
+            "version": 1
+          },
+          "output": {
+            "id": "urn:example:acknowledgement",
+            "version": 1
+          }
+        },
+        "build": "sha256:732fd41446605c63997061af4baef162807b79671f9eef03c541e0205da4342a",
+        "entry": "standard"
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:native",
+        "version": 1
+      },
+      "value": {
+        "operation": {
+          "input": {
+            "id": "urn:example:acknowledgement-input",
+            "version": 1
+          },
+          "output": {
+            "id": "urn:example:acknowledgement",
+            "version": 1
+          }
+        },
+        "build": "sha256:732fd41446605c63997061af4baef162807b79671f9eef03c541e0205da4342a",
+        "entry": "friendly"
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:definition",
+        "version": 1
+      },
+      "value": {
+        "operation": {
+          "input": {
+            "id": "urn:example:request",
+            "version": 1
+          },
+          "output": {
+            "id": "urn:example:acknowledgement",
+            "version": 1
+          }
+        },
+        "settingsSchema": {
+          "type": "object",
+          "properties": {
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": ["recipient"],
+          "additionalProperties": false
+        },
+        "requires": {
+          "formatter": {
+            "input": {
+              "id": "urn:example:acknowledgement-input",
+              "version": 1
+            },
+            "output": {
+              "id": "urn:example:acknowledgement",
+              "version": 1
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "normalize",
+            "target": {
+              "ref": {
+                "contract": {
+                  "id": "urn:gooi:sequence:native",
+                  "version": 1
+                },
+                "digest": "sha256:f94ccb049374531bee523d011d31c0bb4b5fc92dfb6b00a99b7bb1f777a0a35a"
+              }
+            },
+            "input": {
+              "kind": "read",
+              "from": "input",
+              "path": []
+            }
+          },
+          {
+            "id": "prepare",
+            "target": {
+              "requirement": "formatter"
+            },
+            "input": {
+              "kind": "object",
+              "fields": {
+                "request": {
+                  "kind": "read",
+                  "from": "step",
+                  "step": "normalize",
+                  "path": []
+                },
+                "recipient": {
+                  "kind": "read",
+                  "from": "settings",
+                  "path": ["recipient"]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:475ab0476d67b0fe3de35023214774bd46e6e7f8a079628366fef9df79c4b004"
+        },
+        "settings": {
+          "recipient": "dispatch"
+        },
+        "bindings": {
+          "formatter": {
+            "contract": {
+              "id": "urn:gooi:sequence:native",
+              "version": 1
+            },
+            "digest": "sha256:f5e2f8979d4cfd8b754c7dc7755070eaecb3ec2f798d924b75ca1817037237fa"
+          }
+        }
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:475ab0476d67b0fe3de35023214774bd46e6e7f8a079628366fef9df79c4b004"
+        },
+        "settings": {
+          "recipient": "maintenance"
+        },
+        "bindings": {
+          "formatter": {
+            "contract": {
+              "id": "urn:gooi:sequence:native",
+              "version": 1
+            },
+            "digest": "sha256:f5e2f8979d4cfd8b754c7dc7755070eaecb3ec2f798d924b75ca1817037237fa"
+          }
+        }
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:475ab0476d67b0fe3de35023214774bd46e6e7f8a079628366fef9df79c4b004"
+        },
+        "settings": {
+          "recipient": "dispatch"
+        },
+        "bindings": {
+          "formatter": {
+            "contract": {
+              "id": "urn:gooi:sequence:native",
+              "version": 1
+            },
+            "digest": "sha256:224dc5236611b9f4b0a4ed5264cd9f63976872a0437e843638e8030a8d83bdae"
+          }
+        }
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:definition",
+        "version": 1
+      },
+      "value": {
+        "operation": {
+          "input": {
+            "id": "urn:example:request",
+            "version": 1
+          },
+          "output": {
+            "id": "urn:example:acknowledgement",
+            "version": 1
+          }
+        },
+        "settingsSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "requires": {},
+        "steps": [
+          {
+            "id": "acknowledge",
+            "target": {
+              "ref": {
+                "contract": {
+                  "id": "urn:gooi:sequence:use",
+                  "version": 1
+                },
+                "digest": "sha256:f1f0e054f43f15298988cfde7f5194be10d936db4b3810f30e441f2b58673503"
+              }
+            },
+            "input": {
+              "kind": "read",
+              "from": "input",
+              "path": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:3c42d1b75abe3f27f2ea9e9215a6383abd71c20d5bb408847f82032a9b4735b9"
+        },
+        "settings": {},
+        "bindings": {}
+      }
+    }
+  ],
+  "uses": {
+    "dispatch": {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:475ab0476d67b0fe3de35023214774bd46e6e7f8a079628366fef9df79c4b004"
+        },
+        "settings": {
+          "recipient": "dispatch"
+        },
+        "bindings": {
+          "formatter": {
+            "contract": {
+              "id": "urn:gooi:sequence:native",
+              "version": 1
+            },
+            "digest": "sha256:f5e2f8979d4cfd8b754c7dc7755070eaecb3ec2f798d924b75ca1817037237fa"
+          }
+        }
+      }
+    },
+    "maintenance": {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:475ab0476d67b0fe3de35023214774bd46e6e7f8a079628366fef9df79c4b004"
+        },
+        "settings": {
+          "recipient": "maintenance"
+        },
+        "bindings": {
+          "formatter": {
+            "contract": {
+              "id": "urn:gooi:sequence:native",
+              "version": 1
+            },
+            "digest": "sha256:f5e2f8979d4cfd8b754c7dc7755070eaecb3ec2f798d924b75ca1817037237fa"
+          }
+        }
+      }
+    },
+    "friendly": {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:475ab0476d67b0fe3de35023214774bd46e6e7f8a079628366fef9df79c4b004"
+        },
+        "settings": {
+          "recipient": "dispatch"
+        },
+        "bindings": {
+          "formatter": {
+            "contract": {
+              "id": "urn:gooi:sequence:native",
+              "version": 1
+            },
+            "digest": "sha256:224dc5236611b9f4b0a4ed5264cd9f63976872a0437e843638e8030a8d83bdae"
+          }
+        }
+      }
+    },
+    "nested": {
+      "contract": {
+        "id": "urn:gooi:sequence:use",
+        "version": 1
+      },
+      "value": {
+        "definition": {
+          "contract": {
+            "id": "urn:gooi:sequence:definition",
+            "version": 1
+          },
+          "digest": "sha256:3c42d1b75abe3f27f2ea9e9215a6383abd71c20d5bb408847f82032a9b4735b9"
+        },
+        "settings": {},
+        "bindings": {}
+      }
+    }
+  },
+  "input": {
+    "contract": {
+      "id": "urn:example:request",
+      "version": 1
+    },
+    "value": {
+      "description": "  Repair the lobby light  "
+    }
+  }
+}

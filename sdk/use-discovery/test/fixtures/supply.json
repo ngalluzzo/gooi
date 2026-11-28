@@ -1,0 +1,25 @@
+{
+  "contract": {
+    "id": "urn:gooi:row-output-fields",
+    "version": 1
+  },
+  "value": {
+    "fields": [
+      {
+        "logicalType": "number",
+        "name": "k",
+        "nullable": false
+      },
+      {
+        "logicalType": "string",
+        "name": "station",
+        "nullable": true
+      },
+      {
+        "logicalType": "string",
+        "name": "tag",
+        "nullable": false
+      }
+    ]
+  }
+}

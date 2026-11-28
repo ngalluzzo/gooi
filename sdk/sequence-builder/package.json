@@ -1,0 +1,23 @@
+{
+  "name": "@gooi/sequence-builder",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./builder.ts",
+    "./schema": "./schema.ts",
+    "./installation": "./installation.ts",
+    "./capabilities": "./capabilities.ts",
+    "./manifest": "./manifest.ts",
+    "./host": "./host.ts"
+  },
+  "dependencies": {
+    "@gooi/artifacts": "workspace:*",
+    "@gooi/exchange": "workspace:*",
+    "@gooi/executables": "workspace:*",
+    "@gooi/kernel": "workspace:*",
+    "@gooi/sequence": "workspace:*",
+    "@gooi/host": "workspace:*",
+    "@gooi/attempts": "workspace:*"
+  }
+}

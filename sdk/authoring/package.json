@@ -1,0 +1,47 @@
+{
+  "name": "@gooi/authoring",
+  "version": "0.2.0",
+  "description": "Author pinned operation requests and publish their reviewed results",
+  "type": "module",
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "dev": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sqlite": {
+      "bun": "./src/sqlite.ts",
+      "dev": "./src/sqlite.ts",
+      "types": "./dist/sqlite.d.ts",
+      "default": "./dist/sqlite.js"
+    },
+    "./editor": {
+      "bun": "./src/editor.ts",
+      "dev": "./src/editor.ts",
+      "types": "./dist/editor.d.ts",
+      "default": "./dist/editor.js"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test ./test",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@gooi/artifacts": "workspace:*",
+    "@gooi/attempts": "workspace:*",
+    "@gooi/executables": "workspace:*",
+    "@gooi/kernel": "workspace:*",
+    "@gooi/review-defaults": "workspace:*",
+    "@gooi/sequence": "workspace:*"
+  },
+  "devDependencies": {
+    "@gooi/exchange": "workspace:*"
+  }
+}

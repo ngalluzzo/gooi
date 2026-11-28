@@ -1,0 +1,54 @@
+{
+  "name": "@gooi/attempts",
+  "version": "0.1.0",
+  "description": "Append-only attempt journals and explicitly composed execution",
+  "type": "module",
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "dev": "./src/index.ts",
+      "default": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./run": {
+      "bun": "./src/run.ts",
+      "dev": "./src/run.ts",
+      "default": {
+        "types": "./dist/run.d.ts",
+        "default": "./dist/run.js"
+      }
+    },
+    "./sqlite": {
+      "bun": "./src/sqlite.ts",
+      "dev": "./src/sqlite.ts",
+      "default": {
+        "types": "./dist/sqlite.d.ts",
+        "default": "./dist/sqlite.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src/**/*.ts",
+    "!src/**/*.test.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "bun test ./src",
+    "example": "bun examples/run.ts",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@gooi/artifacts": "workspace:*",
+    "@gooi/exchange": "workspace:*",
+    "@gooi/executables": "workspace:*",
+    "@gooi/kernel": "workspace:*"
+  },
+  "devDependencies": {
+    "@gooi/sequence": "workspace:*"
+  }
+}

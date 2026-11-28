@@ -1,0 +1,42 @@
+{
+  "name": "@gooi/sequence",
+  "version": "0.1.1",
+  "description": "Saved, configurable sequences of artifact operations",
+  "type": "module",
+  "exports": {
+    "./prepare": {
+      "bun": "./src/prepare.ts",
+      "dev": "./src/prepare.ts",
+      "default": {
+        "types": "./dist/prepare.d.ts",
+        "default": "./dist/prepare.js"
+      }
+    },
+    ".": {
+      "bun": "./src/index.ts",
+      "dev": "./src/index.ts",
+      "default": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src/**/*.ts",
+    "!src/**/*.test.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "bun test ./src",
+    "example": "bun examples/acknowledgement.ts",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@gooi/kernel": "workspace:*",
+    "@gooi/exchange": "workspace:*",
+    "ajv": "^8"
+  }
+}

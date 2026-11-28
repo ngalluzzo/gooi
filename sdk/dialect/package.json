@@ -1,0 +1,38 @@
+{
+  "name": "@gooi/dialect",
+  "version": "0.1.0",
+  "description": "Author typed GOOI dialects and callable operations",
+  "type": "module",
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "dev": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./install": {
+      "bun": "./src/install.ts",
+      "dev": "./src/install.ts",
+      "types": "./dist/install.d.ts",
+      "default": "./dist/install.js"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test ./test",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@gooi/artifacts": "workspace:*",
+    "@gooi/exchange": "workspace:*",
+    "@gooi/executables": "workspace:*",
+    "@gooi/kernel": "workspace:*",
+    "@gooi/sequence": "workspace:*"
+  }
+}

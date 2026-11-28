@@ -1,0 +1,27 @@
+{
+  "name": "@gooi/use-discovery",
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    ".": "./discovery.ts"
+  },
+  "files": [
+    "discovery.ts",
+    "README.md"
+  ],
+  "dependencies": {
+    "@gooi/artifacts": "workspace:*",
+    "@gooi/attempts": "workspace:*",
+    "@gooi/executables": "workspace:*",
+    "@gooi/kernel": "workspace:*",
+    "@gooi/sequence-builder": "workspace:*"
+  },
+  "devDependencies": {
+    "@gooi/authoring": "workspace:*",
+    "@gooi/exchange": "workspace:*",
+    "@gooi/review-defaults": "workspace:*",
+    "@gooi/row-linker": "workspace:*",
+    "@gooi/sequence": "workspace:*",
+    "ajv": "^8"
+  }
+}

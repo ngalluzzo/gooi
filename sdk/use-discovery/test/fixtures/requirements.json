@@ -1,0 +1,23 @@
+{
+  "contract": {
+    "id": "urn:gooi:row-input-requirements",
+    "version": 1
+  },
+  "value": {
+    "inputs": [
+      {
+        "fields": [
+          {
+            "name": "k",
+            "requires": "number"
+          },
+          {
+            "name": "tag",
+            "requires": "present"
+          }
+        ],
+        "name": "readings"
+      }
+    ]
+  }
+}
